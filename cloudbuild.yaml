@@ -1,0 +1,66 @@
+# Cloud Build pipeline — GitHub push → Cloud Run.
+# Connect at: https://console.cloud.google.com/cloud-build/triggers
+#
+# Required substitution variables (set on the trigger):
+#   _REGION         e.g. asia-south1
+#   _SERVICE        e.g. cadenza
+#   _SECRETS        comma-separated NAME=secret-id pairs from Secret Manager,
+#                   e.g. "NEXTAUTH_SECRET=nextauth-secret,GEMINI_API_KEY=gemini-key,
+#                         GOOGLE_CLIENT_ID=google-oauth-id,GOOGLE_CLIENT_SECRET=google-oauth-secret,
+#                         GOOGLE_CSE_ID=cse-id,GOOGLE_CSE_API_KEY=cse-key,
+#                         TOKEN_ENCRYPTION_KEY=token-key"
+#   _PUBLIC_URL     production Cloud Run URL, used as NEXTAUTH_URL
+#   _CRON_SA        service-account email used by Cloud Scheduler (CRON_INVOKER_SA)
+#   _GCP_PROJECT_ID GCP project id (also $PROJECT_ID, but explicit is safer)
+
+steps:
+  # 1) Build the container
+  - name: gcr.io/cloud-builders/docker
+    id: build
+    args:
+      - build
+      - -t
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/cadenza/${_SERVICE}:$SHORT_SHA"
+      - -t
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/cadenza/${_SERVICE}:latest"
+      - .
+
+  # 2) Push the image
+  - name: gcr.io/cloud-builders/docker
+    id: push
+    args:
+      - push
+      - --all-tags
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/cadenza/${_SERVICE}"
+
+  # 3) Deploy to Cloud Run with all secrets mounted from Secret Manager
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: deploy
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        gcloud run deploy ${_SERVICE} \
+          --image="${_REGION}-docker.pkg.dev/$PROJECT_ID/cadenza/${_SERVICE}:$SHORT_SHA" \
+          --region="${_REGION}" \
+          --platform=managed \
+          --allow-unauthenticated \
+          --port=8080 \
+          --min-instances=1 \
+          --max-instances=4 \
+          --memory=1Gi \
+          --cpu=1 \
+          --concurrency=40 \
+          --timeout=120 \
+          --set-env-vars="NEXTAUTH_URL=${_PUBLIC_URL},AUTH_TRUST_HOST=true,GCP_PROJECT_ID=${_GCP_PROJECT_ID},CRON_INVOKER_SA=${_CRON_SA},DEMO_MODE_ENABLED=true,NODE_ENV=production" \
+          --set-secrets="${_SECRETS}"
+
+images:
+  - "${_REGION}-docker.pkg.dev/$PROJECT_ID/cadenza/${_SERVICE}:$SHORT_SHA"
+  - "${_REGION}-docker.pkg.dev/$PROJECT_ID/cadenza/${_SERVICE}:latest"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+
+timeout: 1500s
