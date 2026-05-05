@@ -1,0 +1,80 @@
+[
+  {
+    "eventId": "demo-evt-1",
+    "eventTitle": "Discovery call — Acme Robotics",
+    "eventStart": "2026-05-08T15:00:00Z",
+    "attendeeEmail": "priya.shah@acmerobotics.io",
+    "dossier": {
+      "prospectName": "Priya Shah",
+      "prospectRole": "VP of Operations",
+      "companyName": "Acme Robotics",
+      "companyDomain": "acmerobotics.io",
+      "industry": "Industrial automation",
+      "companySizeEstimate": "201-1000",
+      "summary": "Acme Robotics builds warehouse fulfillment robots for mid-market 3PLs across North America. Just expanded into the EU with a new Rotterdam DC.",
+      "whyNow": [
+        {
+          "signal": "Closed a $42M Series C two weeks ago; investor deck mentions ‘doubling observability spend.’",
+          "category": "funding",
+          "confidence": 0.92,
+          "source": {
+            "url": "https://example.com/acme-series-c",
+            "title": "Acme Robotics raises $42M to expand warehouse robotics in EU",
+            "snippet": "Funding will accelerate ‘deeper observability across deployed fleets…’"
+          }
+        },
+        {
+          "signal": "Hired a Director of Site Reliability Engineering 6 days ago.",
+          "category": "hiring",
+          "confidence": 0.85,
+          "source": {
+            "url": "https://example.com/acme-sre-hire",
+            "title": "Acme Robotics announces new Director of SRE",
+            "snippet": "‘…will own observability and reliability across all deployed robot fleets.’"
+          }
+        },
+        {
+          "signal": "Priya posted on LinkedIn about ‘the gap between robot telemetry and our internal dashboards’ last Tuesday.",
+          "category": "social",
+          "confidence": 0.8,
+          "source": {
+            "url": "https://example.com/priya-linkedin",
+            "title": "Priya Shah on LinkedIn: telemetry gap pain point",
+            "snippet": "‘We can see what 4,000 robots are doing — but only after the fact…’"
+          }
+        }
+      ],
+      "talkingPoints": [
+        "Reference the Series C and the explicit observability mandate in the deck",
+        "Connect their telemetry-vs-dashboard gap to our 90-second-to-insight demo",
+        "Mention that Helios Health (similar fleet size) cut MTTR by 47% post-rollout",
+        "Ask whether the new SRE Director has standardized on Prometheus or a vendor stack"
+      ],
+      "likelyObjections": [
+        {
+          "objection": "We're already running Datadog at the company level — why add another tool?",
+          "suggestedResponse": "Datadog is great for app-level metrics but blind to robot-fleet semantics. Our integration *enriches* Datadog dashboards with fleet context rather than replacing them."
+        },
+        {
+          "objection": "Your pricing model penalizes us for scaling fleet size.",
+          "suggestedResponse": "We have a fleet-size band that flat-lines after 2,000 nodes. I can walk through the actual unit economics for your projected EU expansion."
+        }
+      ],
+      "recommendedOpener": "Saw Priya's LinkedIn post about the telemetry-vs-dashboard gap last week — and saw the Series C announcement. Sounds like the new SRE Director is going to be busy."
+    },
+    "meetingGoal": "Confirm the observability mandate is real and identify the new SRE Director as the technical decision-maker.",
+    "recommendedAgenda": [
+      "Reference the Series C + new SRE hire",
+      "Diagnose: Datadog + Prometheus + custom?",
+      "Show 90-second fleet drill-down demo",
+      "Ask for follow-up with the SRE Director"
+    ],
+    "riskFlags": [
+      "Priya may delegate to the new SRE Director before commitment",
+      "Datadog may already have proposed a robot-fleet add-on"
+    ],
+    "briefMarkdown": "# Discovery call — Acme Robotics\n**Priya Shah, VP Ops · 30 min · 8 May, 8:30 PM IST**\n\nAcme just closed a $42M Series C with explicit observability mandate; new SRE Director started this week.\n\n## Why now\n- $42M Series C, observability spend called out — *Acme Series C announcement*\n- Hired Director of SRE 6 days ago — *Acme SRE hire press release*\n- Priya's LinkedIn: telemetry vs dashboards pain — *LinkedIn post*\n\n## Talking points\n- Reference the Series C + observability mandate\n- Connect telemetry gap to 90-sec demo\n- Drop Helios Health 47% MTTR reference\n- Ask Datadog vs Prometheus stack\n\n## Likely objections\n- Already running Datadog → we *enrich*, not replace\n- Fleet-size pricing → flat band after 2,000 nodes\n\n## Open\n> Saw Priya's LinkedIn post about the telemetry-vs-dashboard gap last week — and saw the Series C announcement. Sounds like the new SRE Director is going to be busy.",
+    "emailed": false,
+    "generatedAt": "2026-05-08T14:30:00Z"
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "threadId": "demo-thread-3",
+    "prospectName": "Kavya Iyer",
+    "daysSinceLastReply": 14,
+    "recommendedNextTouch": {
+      "when": "2026-05-12T14:00:00Z",
+      "channel": "email",
+      "tone": "direct",
+      "rationale": "14 days idle warrants a single, direct ask. Tuesday 2pm UTC ≈ 7:30pm IST when Kavya tends to clear inbox after FDA work."
+    },
+    "draftMessage": {
+      "subject": "Re: Following up",
+      "body": "Kavya — totally get the FDA filing crunch. Two questions only:\n\n1. Is the security review still in progress, or did it stall on the data-residency clause?\n2. Worth a 15-min call Thursday to unblock, or should I check back after the filing?\n\nWhichever is easiest."
+    },
+    "shouldBreakUp": false,
+    "generatedAt": "2026-05-08T08:00:00Z"
+  },
+  {
+    "threadId": "demo-thread-6-old",
+    "prospectName": "Aaron Whitfield",
+    "daysSinceLastReply": 35,
+    "recommendedNextTouch": {
+      "when": "2026-05-13T13:30:00Z",
+      "channel": "email",
+      "tone": "break_up",
+      "rationale": "35 days warrants a break-up note — clears the pipeline and often triggers a reply when a real ask doesn't."
+    },
+    "draftMessage": {
+      "subject": "Closing the loop",
+      "body": "Aaron — I'll assume the timing isn't right and stop reaching out for now. If anything changes on the warehouse pilot, my line is open.\n\nGood luck with the East-coast rollout."
+    },
+    "shouldBreakUp": true,
+    "generatedAt": "2026-05-08T08:00:00Z"
+  }
+]

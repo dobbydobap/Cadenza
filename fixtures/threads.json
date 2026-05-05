@@ -1,0 +1,52 @@
+[
+  {
+    "id": "demo-thread-1",
+    "subject": "Re: Quick question on procurement timeline",
+    "fromEmail": "marcus.chen@northwindlog.com",
+    "fromName": "Marcus Chen",
+    "lastMessageTimestamp": 1746729600000,
+    "snippet": "Thanks for sending the SOC 2 report. Our procurement team flagged the data-residency clause — can we hop on a call Wednesday to walk through it?",
+    "messageCount": 6,
+    "isProspectThread": true
+  },
+  {
+    "id": "demo-thread-2",
+    "subject": "Pricing for 50 seats?",
+    "fromEmail": "samira.okafor@helioshealth.org",
+    "fromName": "Samira Okafor",
+    "lastMessageTimestamp": 1746643200000,
+    "snippet": "Could you share pricing for 50 seats? Also, do you have a HIPAA BAA we can review?",
+    "messageCount": 3,
+    "isProspectThread": true
+  },
+  {
+    "id": "demo-thread-3",
+    "subject": "Re: Following up",
+    "fromEmail": "kavya.iyer@meridianbio.com",
+    "fromName": "Kavya Iyer",
+    "lastMessageTimestamp": 1745870400000,
+    "snippet": "Apologies for the delay — slammed with the FDA filing. Will get back to you next week.",
+    "messageCount": 4,
+    "isProspectThread": true
+  },
+  {
+    "id": "demo-thread-4",
+    "subject": "Re: Demo invite",
+    "fromEmail": "tomas.alvarez@bluewhalefintech.com",
+    "fromName": "Tomas Alvarez",
+    "lastMessageTimestamp": 1746556800000,
+    "snippet": "Looks interesting but we just signed with one of your competitors last quarter. Maybe revisit in 2027?",
+    "messageCount": 2,
+    "isProspectThread": true
+  },
+  {
+    "id": "demo-thread-5",
+    "subject": "Re: Intro from Lin",
+    "fromEmail": "noor.hassan@vertexcloud.io",
+    "fromName": "Noor Hassan",
+    "lastMessageTimestamp": 1746384000000,
+    "snippet": "Lin spoke highly. We're evaluating 3 vendors this quarter and you're on the list. Let's set up a deep-dive.",
+    "messageCount": 1,
+    "isProspectThread": true
+  }
+]

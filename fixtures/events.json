@@ -1,0 +1,38 @@
+[
+  {
+    "id": "demo-evt-1",
+    "summary": "Discovery call — Acme Robotics",
+    "start": "2026-05-08T15:00:00Z",
+    "end": "2026-05-08T15:30:00Z",
+    "externalAttendees": [
+      { "email": "priya.shah@acmerobotics.io", "name": "Priya Shah" }
+    ],
+    "organizerEmail": "you@cadenza.dev",
+    "description": "30-min intro re: warehouse automation observability platform.",
+    "hangoutLink": "https://meet.google.com/demo-acme"
+  },
+  {
+    "id": "demo-evt-2",
+    "summary": "Pricing & contract review — Northwind Logistics",
+    "start": "2026-05-08T18:30:00Z",
+    "end": "2026-05-08T19:00:00Z",
+    "externalAttendees": [
+      { "email": "marcus.chen@northwindlog.com", "name": "Marcus Chen" }
+    ],
+    "organizerEmail": "you@cadenza.dev",
+    "description": "Walk through final pricing, MSA red-lines.",
+    "hangoutLink": "https://meet.google.com/demo-nw"
+  },
+  {
+    "id": "demo-evt-3",
+    "summary": "Q&A with Engineering — Helios Health",
+    "start": "2026-05-09T13:00:00Z",
+    "end": "2026-05-09T13:45:00Z",
+    "externalAttendees": [
+      { "email": "samira.okafor@helioshealth.org", "name": "Samira Okafor" }
+    ],
+    "organizerEmail": "you@cadenza.dev",
+    "description": "Technical deep-dive with their HIPAA compliance lead.",
+    "hangoutLink": "https://meet.google.com/demo-helios"
+  }
+]

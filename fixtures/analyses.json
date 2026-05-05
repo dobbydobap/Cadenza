@@ -1,0 +1,178 @@
+[
+  {
+    "threadId": "demo-thread-1",
+    "lastMessageSnippet": "Thanks for sending the SOC 2 report. Our procurement team flagged the data-residency clause — can we hop on a call Wednesday to walk through it?",
+    "sentiment": "positive",
+    "sentimentConfidence": 0.85,
+    "intent": "buying",
+    "intentConfidence": 0.78,
+    "buyingSignals": [
+      "Procurement team is now reviewing — implies active evaluation past initial interest",
+      "Asking for a follow-up call (concrete next step)",
+      "Already received and read the SOC 2 report"
+    ],
+    "redFlags": [
+      "Data-residency clause flagged — this is a real legal blocker, not a soft objection"
+    ],
+    "goodDrafts": [
+      {
+        "label": "Direct: confirm Wed + name your data team",
+        "body": "Marcus — Wednesday works. Let me bring our Head of Infrastructure who owns the EU data-residency setup; he can walk through exactly which regions we replicate to and the contractual carve-outs for in-region hot storage. 30 min enough, or want to budget 45?",
+        "predictedOutcome": "Locks the meeting and pre-empts the legal blocker by naming the right person upfront.",
+        "toneTag": "direct"
+      },
+      {
+        "label": "Curious: probe the specific clause",
+        "body": "Yes to Wednesday. Quick question so I come prepared — is it the in-region storage requirement, or the cross-border transfer for failover that procurement flagged? Different answers; I'd rather get to the actual clause than walk through the whole thing.",
+        "predictedOutcome": "Forces specificity from procurement and avoids a generic compliance walkthrough.",
+        "toneTag": "curious"
+      },
+      {
+        "label": "Concise: lock the time, send a doc first",
+        "body": "Wednesday works — 2pm? Sending you our EU data-residency one-pager now so procurement can review before the call.",
+        "predictedOutcome": "Tightest path: confirm + reduce surprise on their side. Highest reply rate.",
+        "toneTag": "concise"
+      }
+    ],
+    "badDraft": {
+      "body": "Hi Marcus, hope this finds you well! Thanks so much for getting back to me — Wednesday would be great. Just let me know what time works for you and I'll send a calendar invite. Looking forward to chatting!",
+      "whyItIsBad": "Generic opener, no reference to the data-residency blocker, returns the ball to them instead of advancing the deal."
+    },
+    "generatedAt": "2026-05-08T08:00:00Z"
+  },
+  {
+    "threadId": "demo-thread-2",
+    "lastMessageSnippet": "Could you share pricing for 50 seats? Also, do you have a HIPAA BAA we can review?",
+    "sentiment": "neutral",
+    "sentimentConfidence": 0.7,
+    "intent": "buying",
+    "intentConfidence": 0.85,
+    "buyingSignals": [
+      "Specific seat count (50) — past 'kicking tires' phase",
+      "Asking for the HIPAA BAA — implies legal review is imminent",
+      "Two concrete asks in one message"
+    ],
+    "redFlags": [],
+    "goodDrafts": [
+      {
+        "label": "Direct: pricing + BAA in one reply",
+        "body": "Samira — for 50 seats it's $24/seat/month on annual, or $32 month-to-month. Both include the HIPAA BAA — attaching it here for your team's review. One ask: who's the technical signer on the BAA so I can get them looped in early?",
+        "predictedOutcome": "Removes friction (both asks resolved), then sets up a follow-up.",
+        "toneTag": "direct"
+      },
+      {
+        "label": "Empathetic: lead with the BAA process",
+        "body": "Samira — yes on both. BAA attached. Pricing for 50 seats: $24/seat/mo on annual or $32 month-to-month. Most healthcare teams ask their privacy officer to review the BAA first; happy to set up a 20-min call with our security lead if helpful.",
+        "predictedOutcome": "Anticipates that BAA review is the gating step in healthcare procurement.",
+        "toneTag": "empathetic"
+      }
+    ],
+    "badDraft": {
+      "body": "Hi Samira! Great to hear from you. Pricing depends on a few factors — would you be open to a 30-minute call so I can learn more about your use case before quoting?",
+      "whyItIsBad": "Refuses to give the price they explicitly asked for. Adds friction to a buyer in active evaluation."
+    },
+    "generatedAt": "2026-05-08T08:00:00Z"
+  },
+  {
+    "threadId": "demo-thread-3",
+    "lastMessageSnippet": "Apologies for the delay — slammed with the FDA filing. Will get back to you next week.",
+    "sentiment": "neutral",
+    "sentimentConfidence": 0.6,
+    "intent": "stalling",
+    "intentConfidence": 0.72,
+    "buyingSignals": [],
+    "redFlags": [
+      "‘Will get back to you next week’ is the most common stall phrase",
+      "FDA filing is a real distraction that could last 4–6 weeks"
+    ],
+    "goodDrafts": [
+      {
+        "label": "Warm: acknowledge + tiny concrete follow-up",
+        "body": "Kavya — totally get it, FDA filings are all-consuming. I'll plan to ping you on the 19th if I haven't heard. In the meantime, one thing that'd save us both time when you're back: which clause in the security review tripped on data-residency? Even a one-line answer helps me come back with the right doc.",
+        "predictedOutcome": "Respects the timing while extracting the actual blocker.",
+        "toneTag": "warm"
+      },
+      {
+        "label": "Concise: pause cleanly",
+        "body": "All good. I'll check back the week of the 19th. If anything urgent comes up, my line is open.",
+        "predictedOutcome": "Clean pause; preserves goodwill. Lower information yield.",
+        "toneTag": "concise"
+      }
+    ],
+    "badDraft": {
+      "body": "Hi Kavya, no worries! Just wanted to follow up to see if you had any questions or if there's anything I can help with in the meantime. Let me know!",
+      "whyItIsBad": "‘Just wanted to follow up’ is the most ignored phrase in sales; the message has no specific ask, no specific value, and no reason to reply."
+    },
+    "generatedAt": "2026-05-08T08:00:00Z"
+  },
+  {
+    "threadId": "demo-thread-4",
+    "lastMessageSnippet": "Looks interesting but we just signed with one of your competitors last quarter. Maybe revisit in 2027?",
+    "sentiment": "negative",
+    "sentimentConfidence": 0.55,
+    "intent": "not_a_fit",
+    "intentConfidence": 0.8,
+    "buyingSignals": [
+      "Said ‘interesting’ — door isn't fully closed",
+      "Suggested a future revisit date — not a hard pass"
+    ],
+    "redFlags": [
+      "Signed with competitor — typical 12-24 month lock-in",
+      "‘Maybe revisit in 2027’ is polite-no language"
+    ],
+    "goodDrafts": [
+      {
+        "label": "Concise: gracious exit + future hook",
+        "body": "Tomas — appreciate the directness, congrats on getting set up. I'll plan to circle back at the start of Q1 2027. One quick favor: who's the right person to ask about the renewal date when that time comes?",
+        "predictedOutcome": "Respects the no, captures the renewal-date intel that opens the door later.",
+        "toneTag": "concise"
+      },
+      {
+        "label": "Curious: extract competitor learnings",
+        "body": "Tomas — got it, thanks for being upfront. Quick question if you'd indulge me: what was the deciding factor? Even a one-line answer helps us improve. And I'll note 2027 in my calendar.",
+        "predictedOutcome": "Extracts competitive intel; keeps relationship alive without pushing.",
+        "toneTag": "curious"
+      }
+    ],
+    "badDraft": {
+      "body": "Hi Tomas, that's such a shame to hear! Are you sure you couldn't squeeze us in alongside your current vendor? We have a special offer for new customers that I'd love to share.",
+      "whyItIsBad": "Doesn't respect the no, asks them to do extra work, and pushes a discount that signals desperation."
+    },
+    "generatedAt": "2026-05-08T08:00:00Z"
+  },
+  {
+    "threadId": "demo-thread-5",
+    "lastMessageSnippet": "Lin spoke highly. We're evaluating 3 vendors this quarter and you're on the list. Let's set up a deep-dive.",
+    "sentiment": "positive",
+    "sentimentConfidence": 0.9,
+    "intent": "interested",
+    "intentConfidence": 0.95,
+    "buyingSignals": [
+      "Warm referral from Lin (existing customer)",
+      "Active 3-vendor evaluation this quarter (timing is now)",
+      "Asked for a deep-dive (technical depth, past intro stage)"
+    ],
+    "redFlags": [
+      "Two other vendors in the mix — must differentiate, not just demo"
+    ],
+    "goodDrafts": [
+      {
+        "label": "Direct: lock time + raise the bar",
+        "body": "Noor — great, and thanks Lin (separately). For the deep-dive: I'd suggest a 60-min session with our CTO so we can pressure-test the integration with whatever's already in your stack. Better than a generic demo. Tuesday or Thursday next week?",
+        "predictedOutcome": "Differentiates from the other 2 vendors immediately by going technical-CTO instead of slides.",
+        "toneTag": "direct"
+      },
+      {
+        "label": "Curious: get evaluation criteria first",
+        "body": "Noor — Lin's a great referral. Before we lock the deep-dive, two questions so I send the right people: (1) what are the 1-2 deciding criteria you'll use to pick? (2) Who's on the eval committee? Then I'll pick the right team for the call.",
+        "predictedOutcome": "Surfaces criteria upfront, preventing a generic pitch and showing professionalism.",
+        "toneTag": "curious"
+      }
+    ],
+    "badDraft": {
+      "body": "Hi Noor! Thanks for reaching out, that's awesome. We'd love to set up a demo — please let me know what times work for you next week and I'll send a calendar invite.",
+      "whyItIsBad": "Treats a competitive 3-vendor evaluation like a generic demo request. Doesn't differentiate, doesn't ask criteria, doesn't go technical."
+    },
+    "generatedAt": "2026-05-08T08:00:00Z"
+  }
+]
