@@ -1,0 +1,15 @@
+import "next-auth";
+
+declare module "next-auth" {
+  interface Session {
+    accessToken?: string;
+    accessTokenExpires?: number;
+  }
+}
+
+declare module "next-auth/jwt" {
+  interface JWT {
+    accessToken?: string;
+    accessTokenExpires?: number;
+  }
+}
