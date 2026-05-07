@@ -1,18 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Send, ChevronRight, AlertTriangle, CheckCircle2 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ConfidenceRing } from "@/components/ConfidenceRing";
+import { SentimentRibbon } from "@/components/SentimentRibbon";
 import { cn } from "@/lib/utils";
 import type { ReplyAnalysis, ReplyDraft } from "@/lib/schemas";
-
-const SENTIMENT_VARIANT: Record<string, "success" | "warning" | "danger"> = {
-  positive: "success",
-  neutral: "warning",
-  negative: "danger",
-};
 
 const INTENT_VARIANT: Record<string, "success" | "info" | "warning" | "danger"> = {
   buying: "success",
@@ -48,9 +45,7 @@ export function ThreadAnalysisCard({
     setSending(true);
     setSendError(null);
     try {
-      if (onSend) {
-        await onSend(thread.id, draft);
-      }
+      if (onSend) await onSend(thread.id, draft);
       setSent(true);
     } catch (err) {
       setSendError(err instanceof Error ? err.message : "Send failed");
@@ -60,91 +55,100 @@ export function ThreadAnalysisCard({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-start justify-between gap-4">
+    <Card className="relative overflow-hidden">
+      <SentimentRibbon sentiment={analysis.sentiment} intent={analysis.intent} />
+      <CardContent className="p-6 pl-7">
+        {/* Top row */}
+        <div className="mb-4 flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <CardTitle className="truncate text-base">{thread.subject}</CardTitle>
-            <CardDescription>
+            <h3 className="font-display truncate text-base font-semibold">
+              {thread.subject}
+            </h3>
+            <p className="text-sm text-[color:var(--color-muted-foreground)]">
               {thread.fromName ? `${thread.fromName} · ` : ""}
               {thread.fromEmail}
-            </CardDescription>
+            </p>
           </div>
-          <div className="flex flex-wrap gap-1">
-            <Badge variant={SENTIMENT_VARIANT[analysis.sentiment]}>
-              {analysis.sentiment} · {Math.round(analysis.sentimentConfidence * 100)}%
-            </Badge>
+          <div className="flex items-center gap-3">
+            <div className="flex flex-col items-center">
+              <ConfidenceRing
+                value={analysis.intentConfidence}
+                size={40}
+                strokeWidth={3}
+                showLabel={false}
+                label={`Intent confidence ${Math.round(analysis.intentConfidence * 100)} percent`}
+              />
+              <span className="font-mono mt-0.5 text-[10px] uppercase tracking-wider text-[color:var(--color-muted-foreground)]">
+                {analysis.intent.replace("_", " ")}
+              </span>
+            </div>
             <Badge variant={INTENT_VARIANT[analysis.intent]}>
-              {analysis.intent.replace("_", " ")} · {Math.round(analysis.intentConfidence * 100)}%
+              {analysis.sentiment}
             </Badge>
           </div>
         </div>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <p className="rounded-md bg-[color:var(--color-muted)] p-3 text-sm italic">
+
+        {/* Quoted snippet */}
+        <p className="mb-5 rounded-md border-l-2 border-[color:var(--color-border)] bg-[color:var(--color-muted)]/30 p-3 text-sm italic text-[color:var(--color-muted-foreground)]">
           "{analysis.lastMessageSnippet}"
         </p>
 
-        {analysis.buyingSignals.length > 0 && (
-          <div>
-            <p className="mb-2 flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-[color:var(--color-muted-foreground)]">
-              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-              Buying signals
-            </p>
-            <ul className="space-y-1 text-sm">
-              {analysis.buyingSignals.map((s, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-500" />
-                  {s}
-                </li>
-              ))}
-            </ul>
+        {/* Signals + flags */}
+        {(analysis.buyingSignals.length > 0 || analysis.redFlags.length > 0) && (
+          <div className="mb-5 grid gap-4 sm:grid-cols-2">
+            {analysis.buyingSignals.length > 0 && (
+              <SignalBlock
+                title="Buying signals"
+                items={analysis.buyingSignals}
+                color="emerald"
+                icon={<CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
+              />
+            )}
+            {analysis.redFlags.length > 0 && (
+              <SignalBlock
+                title="Red flags"
+                items={analysis.redFlags}
+                color="red"
+                icon={<AlertTriangle className="h-3 w-3" aria-hidden="true" />}
+              />
+            )}
           </div>
         )}
 
-        {analysis.redFlags.length > 0 && (
-          <div>
-            <p className="mb-2 flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-[color:var(--color-muted-foreground)]">
-              <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-              Red flags
-            </p>
-            <ul className="space-y-1 text-sm">
-              {analysis.redFlags.map((s, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-red-500" />
-                  {s}
-                </li>
-              ))}
-            </ul>
+        {/* Drafts */}
+        <div className="mb-3 flex items-center justify-between">
+          <p className="font-mono text-xs uppercase tracking-wider text-[color:var(--color-muted-foreground)]">
+            Reply drafts
+          </p>
+          <div className="flex flex-wrap gap-1">
+            {analysis.goodDrafts.map((d, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setSelected(i)}
+                className={cn(
+                  "rounded-full px-3 py-1 text-xs transition-colors",
+                  selected === i
+                    ? "bg-gradient-brand text-white shadow-glow"
+                    : "bg-[color:var(--color-muted)]/40 text-[color:var(--color-muted-foreground)] hover:bg-[color:var(--color-muted)]",
+                )}
+                aria-pressed={selected === i}
+              >
+                {d.label}
+              </button>
+            ))}
           </div>
-        )}
+        </div>
 
-        <div>
-          <div className="mb-2 flex items-center justify-between">
-            <p className="text-xs font-medium uppercase tracking-wider text-[color:var(--color-muted-foreground)]">
-              Reply drafts
-            </p>
-            <div className="flex gap-1">
-              {analysis.goodDrafts.map((d, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setSelected(i)}
-                  className={cn(
-                    "rounded-md px-2 py-1 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-ring)]",
-                    selected === i
-                      ? "bg-[color:var(--color-primary)] text-[color:var(--color-primary-foreground)]"
-                      : "hover:bg-[color:var(--color-muted)]",
-                  )}
-                  aria-pressed={selected === i}
-                >
-                  {d.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-3 rounded-md border border-[color:var(--color-border)] p-4">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selected}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.18 }}
+            className="space-y-3 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)]/40 p-4"
+          >
             <div className="flex items-center gap-2">
               <Badge variant="outline">{draft.toneTag}</Badge>
               <span className="text-xs text-[color:var(--color-muted-foreground)]">
@@ -163,10 +167,11 @@ export function ThreadAnalysisCard({
                   size="sm"
                   onClick={handleSend}
                   disabled={sending || isDemo}
+                  className={!isDemo && !sending ? "bg-gradient-brand text-white shadow-glow hover:opacity-95" : undefined}
                   aria-label={isDemo ? "Send disabled in demo mode" : "Send this reply"}
                 >
                   <Send aria-hidden="true" />
-                  {isDemo ? "Send (disabled in demo)" : sending ? "Sending…" : "Send"}
+                  {isDemo ? "Send (disabled in demo)" : sending ? "Sending…" : "Send via Gmail"}
                 </Button>
               )}
               {sendError && (
@@ -175,38 +180,85 @@ export function ThreadAnalysisCard({
                 </span>
               )}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
 
-        <div>
+        {/* Counterfactual coach */}
+        <div className="mt-4">
           <button
             type="button"
             onClick={() => setShowBad((v) => !v)}
             aria-expanded={showBad}
             aria-controls={`bad-${thread.id}`}
-            className="flex items-center gap-1 text-xs text-[color:var(--color-muted-foreground)] hover:underline"
+            className="group flex items-center gap-1.5 text-xs text-[color:var(--color-muted-foreground)] transition-colors hover:text-[color:var(--color-foreground)]"
           >
             <ChevronRight
               aria-hidden="true"
-              className={cn("h-3 w-3 transition-transform", showBad && "rotate-90")}
+              className={cn(
+                "h-3 w-3 transition-transform duration-300",
+                showBad && "rotate-90",
+              )}
             />
-            See what most reps would write (and why it's worse)
+            <span>See what most reps would write — and why it's worse</span>
           </button>
-          {showBad && (
-            <div
-              id={`bad-${thread.id}`}
-              className="mt-2 rounded-md border border-dashed border-[color:var(--color-border)] p-4"
-            >
-              <p className="whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--color-muted-foreground)] line-through decoration-1">
-                {analysis.badDraft.body}
-              </p>
-              <p className="mt-2 text-xs italic text-[color:var(--color-muted-foreground)]">
-                Why it's bad: {analysis.badDraft.whyItIsBad}
-              </p>
-            </div>
-          )}
+
+          <AnimatePresence initial={false}>
+            {showBad && (
+              <motion.div
+                key="bad"
+                id={`bad-${thread.id}`}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="overflow-hidden"
+              >
+                <div className="mt-3 rounded-xl border border-dashed border-[color:var(--color-border)] bg-[color:var(--color-muted)]/20 p-4">
+                  <p
+                    className="strike-draw whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--color-muted-foreground)]"
+                    style={{ animationDelay: "120ms" }}
+                  >
+                    {analysis.badDraft.body}
+                  </p>
+                  <p className="mt-3 border-l-2 border-[color:var(--color-destructive)]/60 pl-3 text-xs italic text-[color:var(--color-muted-foreground)]">
+                    Why it's bad: {analysis.badDraft.whyItIsBad}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+function SignalBlock({
+  title,
+  items,
+  color,
+  icon,
+}: {
+  title: string;
+  items: string[];
+  color: "emerald" | "red";
+  icon: React.ReactNode;
+}) {
+  const dotColor = color === "emerald" ? "bg-emerald-500" : "bg-red-500";
+  return (
+    <div>
+      <p className="mb-2 flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[color:var(--color-muted-foreground)]">
+        {icon}
+        {title}
+      </p>
+      <ul className="space-y-1.5 text-sm">
+        {items.map((s, i) => (
+          <li key={i} className="flex items-start gap-2">
+            <span aria-hidden="true" className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${dotColor}`} />
+            <span className="leading-snug">{s}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

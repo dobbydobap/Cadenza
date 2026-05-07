@@ -1,5 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk, Caveat } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -7,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s · Cadenza",
   },
   description:
-    "Cadenza turns your Google Calendar into a sales coach. Auto-generated meeting briefs, intelligent reply drafts, and follow-up cadence planning — powered by Gemini.",
+    "Cadenza turns Google Calendar into a sales coach. Auto-generated meeting briefs, intelligent reply drafts, and follow-up cadence planning — powered by Gemini.",
   keywords: [
     "sales automation",
     "ai sales",
@@ -15,6 +34,7 @@ export const metadata: Metadata = {
     "google calendar",
     "gmail",
     "sales copilot",
+    "agentic ai",
   ],
   authors: [{ name: "Cadenza" }],
   openGraph: {
@@ -32,10 +52,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#faf6ed",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -44,8 +62,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable}`}
+    >
+      <body className="min-h-screen antialiased" suppressHydrationWarning>
         <a href="#main" className="skip-link">
           Skip to main content
         </a>

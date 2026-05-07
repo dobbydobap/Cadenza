@@ -62,12 +62,19 @@ export default async function InboxPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">Inbox</h1>
-        <p className="mt-1 text-sm text-[color:var(--color-muted-foreground)]">
-          Prospect threads ranked by buying intent. Each comes with 2–3 ready-to-send replies and
-          the bad version most reps would write.
+        <span className="inline-flex items-center rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-card)] px-3 py-1 text-xs font-medium text-[color:var(--color-foreground)] shadow-soft">
+          Reply analyzer
+        </span>
+        <h1 className="font-display mt-4 text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1] tracking-[-0.025em]">
+          <span className="text-[color:var(--color-foreground)]">Read the room</span>{" "}
+          <span className="text-soft">before you reply.</span>
+        </h1>
+        <p className="mt-4 max-w-2xl text-[color:var(--color-muted-foreground)]">
+          Prospect threads, classified by sentiment + intent. Each card ships
+          2–3 ready-to-send replies — and the bad draft most reps would write,
+          struck through, so you see the gap.
         </p>
       </header>
 

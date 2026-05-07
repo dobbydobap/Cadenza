@@ -1,6 +1,8 @@
-import { ExternalLink, Target, AlertTriangle, MessageSquareQuote } from "lucide-react";
+import { Target, AlertTriangle, MessageSquareQuote, Building2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ConfidenceRing } from "@/components/ConfidenceRing";
+import { SourceChip } from "@/components/SourceChip";
 import type { Dossier } from "@/lib/schemas";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -27,12 +29,13 @@ const CATEGORY_VARIANTS: Record<string, "default" | "info" | "warning" | "succes
 
 export function DossierCard({ dossier }: { dossier: Dossier }) {
   return (
-    <div className="space-y-6">
-      <Card>
+    <div className="space-y-5">
+      <Card className="overflow-hidden">
         <CardHeader>
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <CardTitle className="text-2xl">{dossier.prospectName}</CardTitle>
+          <div className="flex items-start gap-4">
+            <CompanyAvatar name={dossier.companyName} domain={dossier.companyDomain ?? undefined} />
+            <div className="min-w-0 flex-1">
+              <CardTitle className="font-display text-2xl">{dossier.prospectName}</CardTitle>
               <CardDescription className="mt-1">
                 {[dossier.prospectRole, dossier.companyName].filter(Boolean).join(" · ")}
                 {dossier.industry ? ` · ${dossier.industry}` : ""}
@@ -40,16 +43,7 @@ export function DossierCard({ dossier }: { dossier: Dossier }) {
               </CardDescription>
             </div>
             {dossier.companyDomain && (
-              <a
-                href={`https://${dossier.companyDomain}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-[color:var(--color-muted-foreground)] hover:underline"
-                aria-label={`Open ${dossier.companyDomain} in a new tab`}
-              >
-                {dossier.companyDomain}
-                <ExternalLink aria-hidden="true" className="h-3 w-3" />
-              </a>
+              <SourceChip url={`https://${dossier.companyDomain}`} />
             )}
           </div>
         </CardHeader>
@@ -62,47 +56,49 @@ export function DossierCard({ dossier }: { dossier: Dossier }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Target aria-hidden="true" className="h-4 w-4" />
+              <Target aria-hidden="true" className="h-4 w-4 text-[color:var(--color-accent)]" />
               Why now? — buying signals
             </CardTitle>
             <CardDescription>
               Each claim is grounded in a real source you can click.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-5">
             {dossier.whyNow.map((s, i) => (
-              <div key={i} className="border-l-2 border-[color:var(--color-accent)] pl-4">
-                <div className="mb-1 flex items-center gap-2">
-                  <Badge variant={CATEGORY_VARIANTS[s.category] ?? "default"}>
-                    {CATEGORY_LABELS[s.category] ?? s.category}
-                  </Badge>
-                  <ConfidenceMeter value={s.confidence} />
+              <div key={i} className="flex gap-4">
+                <ConfidenceRing value={s.confidence} size={48} strokeWidth={4} />
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <Badge variant={CATEGORY_VARIANTS[s.category] ?? "default"}>
+                      {CATEGORY_LABELS[s.category] ?? s.category}
+                    </Badge>
+                  </div>
+                  <p className="text-sm leading-relaxed">{s.signal}</p>
+                  <div className="mt-2">
+                    <SourceChip url={s.source.url} title={s.source.title} />
+                  </div>
                 </div>
-                <p className="text-sm">{s.signal}</p>
-                <a
-                  href={s.source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-xs text-[color:var(--color-muted-foreground)] hover:underline"
-                >
-                  {s.source.title}
-                  <ExternalLink aria-hidden="true" className="h-3 w-3" />
-                </a>
               </div>
             ))}
           </CardContent>
         </Card>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Talking points</CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="list-inside list-disc space-y-2 text-sm">
+            <ul className="space-y-2 text-sm">
               {dossier.talkingPoints.map((t, i) => (
-                <li key={i}>{t}</li>
+                <li key={i} className="flex gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent)]"
+                  />
+                  {t}
+                </li>
               ))}
             </ul>
           </CardContent>
@@ -134,16 +130,16 @@ export function DossierCard({ dossier }: { dossier: Dossier }) {
         </Card>
       </div>
 
-      <Card>
+      <Card className="overflow-hidden">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <MessageSquareQuote aria-hidden="true" className="h-4 w-4" />
+            <MessageSquareQuote aria-hidden="true" className="h-4 w-4 text-[color:var(--color-accent)]" />
             Recommended opener
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <blockquote className="border-l-4 border-[color:var(--color-accent)] pl-4 italic">
-            {dossier.recommendedOpener}
+          <blockquote className="relative rounded-xl border-l-4 border-[color:var(--color-accent)] bg-[color:var(--color-muted)]/30 p-5 italic">
+            "{dossier.recommendedOpener}"
           </blockquote>
         </CardContent>
       </Card>
@@ -151,17 +147,41 @@ export function DossierCard({ dossier }: { dossier: Dossier }) {
   );
 }
 
-function ConfidenceMeter({ value }: { value: number }) {
-  const pct = Math.round(value * 100);
-  const variant: "success" | "warning" | "danger" =
-    pct >= 80 ? "success" : pct >= 60 ? "warning" : "danger";
+function CompanyAvatar({ name, domain }: { name: string; domain?: string }) {
+  if (domain) {
+    const favicon = `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(domain)}`;
+    return (
+      <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-muted)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={favicon}
+          alt=""
+          width={32}
+          height={32}
+          className="rounded-md"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+  // Gradient avatar from initials
+  const initials = name
+    .split(/\s+/)
+    .map((p) => p[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+  const hue = (name.charCodeAt(0) * 11) % 360;
   return (
-    <Badge
-      variant={variant}
-      aria-label={`Confidence ${pct} percent`}
-      title={`Confidence: ${pct}%`}
+    <div
+      className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-sm font-semibold text-white"
+      style={{
+        background: `linear-gradient(135deg, hsl(${hue} 70% 55%) 0%, hsl(${(hue + 60) % 360} 70% 50%) 100%)`,
+      }}
+      aria-hidden="true"
     >
-      {pct}% confidence
-    </Badge>
+      {initials || <Building2 className="h-5 w-5" />}
+    </div>
   );
 }
